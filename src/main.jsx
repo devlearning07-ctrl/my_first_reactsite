@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import { createHashRouter, RouterProvider } from 'react-router-dom'
 import Layout from './Layout.jsx'
 import Home from './components/Home.jsx'
 import About from './components/About/About.jsx'
@@ -10,7 +10,7 @@ import Contact from './components/Contact.jsx'
 import Passgen from './components/Passgen.jsx'
 import Bgchange from './components/Bgchange.jsx'
 
-const router = createBrowserRouter([
+const router = createHashRouter([
   {
     path: '/',
     element: <Layout/>,

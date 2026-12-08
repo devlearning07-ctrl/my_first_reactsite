@@ -1,6 +1,14 @@
-import React from "react";
+import { useState } from "react";
 
 export default function Contact() {
+    const [notice, setNotice] = useState('');
+
+    function handleSubmit(event) {
+        event.preventDefault();
+        setNotice("Thanks for reaching out. This demo form doesn't send messages yet.");
+        event.currentTarget.reset();
+    }
+
     return (
         <div className="relative flex items-top justify-center min-h-[700px] bg-white sm:items-center sm:pt-0">
             <div className="max-w-6xl mx-auto sm:px-6 lg:px-8">
@@ -87,7 +95,7 @@ export default function Contact() {
                             </div>
                         </div>
 
-                        <form className="p-6 flex flex-col justify-center">
+                        <form className="p-6 flex flex-col justify-center" onSubmit={handleSubmit}>
                             <div className="flex flex-col">
                                 <label for="name" className="hidden">
                                     Full Name
@@ -97,6 +105,7 @@ export default function Contact() {
                                     name="name"
                                     id="name"
                                     placeholder="Full Name"
+                                    required
                                     className="w-100 mt-2 py-3 px-3 rounded-lg bg-white border border-gray-400 text-gray-800 font-semibold focus:border-orange-500 focus:outline-none"
                                 />
                             </div>
@@ -110,6 +119,7 @@ export default function Contact() {
                                     name="email"
                                     id="email"
                                     placeholder="Email"
+                                    required
                                     className="w-100 mt-2 py-3 px-3 rounded-lg bg-white border border-gray-400 text-gray-800 font-semibold focus:border-orange-500 focus:outline-none"
                                 />
                             </div>
@@ -133,6 +143,11 @@ export default function Contact() {
                             >
                                 Submit
                             </button>
+                            {notice && (
+                                <p className="mt-3 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">
+                                    {notice}
+                                </p>
+                            )}
                         </form>
                     </div>
                 </div>
