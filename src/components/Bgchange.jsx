@@ -1,75 +1,117 @@
-import { React, useState } from 'react'
+import { useState } from 'react'
+
+const categories = [
+  {
+    name: 'Nature',
+    color: 'bg-green-600',
+    photos: Array.from({ length: 9 }, (_, index) => index),
+  },
+  {
+    name: 'Ocean',
+    color: 'bg-blue-600',
+    photos: Array.from({ length: 9 }, (_, index) => index),
+  },
+  {
+    name: 'Beach',
+    color: 'bg-amber-500',
+    photos: Array.from({ length: 9 }, (_, index) => index),
+  },
+  {
+    name: 'Mountain',
+    color: 'bg-slate-800',
+    photos: Array.from({ length: 9 }, (_, index) => index),
+  },
+  {
+    name: 'Desert',
+    color: 'bg-yellow-700',
+    photos: Array.from({ length: 9 }, (_, index) => index),
+  },
+]
+
+const imageUrl = (category, index, size = '200') =>
+  `https://picsum.photos/seed/${category.toLowerCase()}-${index + 1}/${size}`
 
 export default function Bgchange() {
-     const [image, setImage] = useState("https://images.unsplash.com/photo-1789020549170-bd08f029393f")
-     const [overlayText, setOverlayText] = useState("")
-     const [animationKey, setAnimationKey] = useState(0)
-
-     const showOverlayText = (text) => {
-        setOverlayText(text)
-        setAnimationKey((key) => key + 1)
-     }
+  const [activeCategory, setActiveCategory] = useState(categories[0])
+  const [preview, setPreview] = useState(null)
 
   return (
-    <>
-        <div className='relative w-full h-screen'>
-
-        {/* Display Image */}
-        <img
-            src={image}
-            alt="Selected background"
-            className='w-full h-full object-cover'
-        />
-
-        {overlayText && (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
-                <h1
-                    key={animationKey}
-                    className="bgchange-overlay-enter text-center text-5xl font-extrabold tracking-tight text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.8)] sm:text-7xl"
-                >
-                    {overlayText}
-                </h1>
-            </div>
-        )}
-
-        {/* Image Buttons */}
-        <div className='fixed flex justify-center bottom-12 inset-x-0 px-2'>
-            <div className='flex flex-nowrap justify-center gap-2 shadow-lg bg-white px-3 py-2 rounded-2xl'>
-
-            <button
-                onClick={() => { setImage("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"); showOverlayText("Nature") }}
-                className='px-4 py-1 rounded-full text-white shadow-lg bg-green-500'>
-                Nature
-            </button>
-
-            <button
-                onClick={() => { setImage("https://images.unsplash.com/photo-1518837695005-2083093ee35b"); showOverlayText("Ocean") }}
-                className='px-4 py-1 rounded-full text-white shadow-lg bg-blue-500'>
-                Ocean
-            </button>
-
-            <button
-                onClick={() => { setImage("https://images.unsplash.com/photo-1507525428034-b723cf961d3e"); showOverlayText("Beach") }}
-                className='px-4 py-1 rounded-full text-white shadow-lg bg-yellow-500'>
-                Beach
-            </button>
-
-            <button
-                onClick={() => { setImage("https://images.unsplash.com/photo-1519681393784-d120267933ba"); showOverlayText("Mountain") }}
-                className='px-4 py-1 rounded-full text-white shadow-lg bg-black'>
-                Mountain
-            </button>
-
-            <button
-                onClick={() => { setImage("https://images.unsplash.com/photo-1621795307430-3ff25aa08945"); showOverlayText("Dessert") }}
-                className='px-4 py-1 rounded-full text-white shadow-lg bg-yellow-700'>
-                Dessert
-            </button>
-
-            </div>
+    <main className="mx-auto min-h-[calc(100vh-8rem)] w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <header className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-orange-700">Image gallery</p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">Explore {activeCategory.name}</h1>
+          <p className="mt-1 text-slate-600">Choose a collection to browse nine photos. Select any thumbnail to preview it.</p>
         </div>
+        <span className="text-sm font-medium text-slate-500">{activeCategory.photos.length} photos</span>
+      </header>
 
+      <nav aria-label="Image categories" className="mb-6 flex flex-wrap gap-2">
+        {categories.map((category) => {
+          const isActive = category.name === activeCategory.name
+          return (
+            <button
+              key={category.name}
+              type="button"
+              onClick={() => setActiveCategory(category)}
+              aria-pressed={isActive}
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 ${
+                isActive
+                  ? `${category.color} text-white shadow-sm`
+                  : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+              }`}
+            >
+              {category.name}
+            </button>
+          )
+        })}
+      </nav>
+
+      <section aria-label={`${activeCategory.name} thumbnails`} className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+        {activeCategory.photos.map((index) => (
+          <button
+            key={`${activeCategory.name}-${index}`}
+            type="button"
+            onClick={() => setPreview({ index, category: activeCategory.name })}
+            className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-200 text-left shadow-sm ring-offset-2 transition hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+            aria-label={`Preview ${activeCategory.name} photo ${index + 1}`}
+          >
+            <img
+              src={imageUrl(activeCategory.name, index)}
+              alt={`${activeCategory.name} landscape ${index + 1}`}
+              loading="lazy"
+              className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-3 pt-8 text-sm font-medium text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+              View photo {index + 1}
+            </span>
+          </button>
+        ))}
+      </section>
+
+      {preview && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${preview.category} photo preview`}
+          onClick={() => setPreview(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setPreview(null)}
+            className="absolute right-4 top-4 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/25 focus:outline-none focus:ring-2 focus:ring-white"
+          >
+            Close <span aria-hidden="true">×</span>
+          </button>
+          <img
+            src={imageUrl(preview.category, preview.index, '1200/800')}
+            alt={`${preview.category} landscape ${preview.index + 1}`}
+            className="max-h-[85vh] max-w-full rounded-xl object-contain shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          />
         </div>
-    </>
+      )}
+    </main>
   )
 }
