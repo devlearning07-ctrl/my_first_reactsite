@@ -34,6 +34,29 @@ const imageUrl = (category, index, size = '200') =>
 export default function Bgchange() {
   const [activeCategory, setActiveCategory] = useState(categories[0])
   const [preview, setPreview] = useState(null)
+  const [downloadError, setDownloadError] = useState('')
+
+  const downloadPreview = async () => {
+    if (!preview) return
+
+    try {
+      const response = await fetch(imageUrl(preview.category, preview.index, '1200/800'))
+      if (!response.ok) throw new Error('Image download failed')
+
+      const imageBlob = await response.blob()
+      const objectUrl = URL.createObjectURL(imageBlob)
+      const link = document.createElement('a')
+      link.href = objectUrl
+      link.download = `${preview.category.toLowerCase()}-${preview.index + 1}.jpg`
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
+      setDownloadError('')
+    } catch {
+      setDownloadError('Could not download this image. Please try again.')
+    }
+  }
 
   return (
     <main className="mx-auto min-h-[calc(100vh-8rem)] w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -72,7 +95,10 @@ export default function Bgchange() {
           <button
             key={`${activeCategory.name}-${index}`}
             type="button"
-            onClick={() => setPreview({ index, category: activeCategory.name })}
+            onClick={() => {
+              setDownloadError('')
+              setPreview({ index, category: activeCategory.name })
+            }}
             className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-200 text-left shadow-sm ring-offset-2 transition hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
             aria-label={`Preview ${activeCategory.name} photo ${index + 1}`}
           >
@@ -97,13 +123,27 @@ export default function Bgchange() {
           aria-label={`${preview.category} photo preview`}
           onClick={() => setPreview(null)}
         >
-          <button
-            type="button"
-            onClick={() => setPreview(null)}
-            className="absolute right-4 top-4 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/25 focus:outline-none focus:ring-2 focus:ring-white"
-          >
-            Close <span aria-hidden="true">×</span>
-          </button>
+          <div className="absolute right-4 top-4 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={downloadPreview}
+              className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-white"
+            >
+              Download
+            </button>
+            <button
+              type="button"
+              onClick={() => setPreview(null)}
+              className="rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/25 focus:outline-none focus:ring-2 focus:ring-white"
+            >
+              Close <span aria-hidden="true">×</span>
+            </button>
+          </div>
+          {downloadError && (
+            <p role="alert" className="absolute top-16 rounded-lg bg-white px-4 py-2 text-sm text-red-700">
+              {downloadError}
+            </p>
+          )}
           <img
             src={imageUrl(preview.category, preview.index, '1200/800')}
             alt={`${preview.category} landscape ${preview.index + 1}`}
