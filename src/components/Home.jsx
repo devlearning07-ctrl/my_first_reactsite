@@ -21,10 +21,10 @@ const tools = [
     },
     {
         number: '02',
-        title: 'Background colors',
-        description: 'Try a new color palette and see the page change as you explore.',
+        title: 'Background image',
+        description: 'Try a new image and see the page change as you explore.',
         to: '/bgchange',
-        label: 'Explore colors',
+        label: 'Explore images',
         tone: 'from-violet-50 to-fuchsia-100',
         icon: (
             <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-16 w-16">
