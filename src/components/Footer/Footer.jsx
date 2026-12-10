@@ -26,9 +26,24 @@ export default function Footer() {
                                         Home
                                     </Link>
                                 </li>
-                                <li>
+                                <li className="mb-4">
+                                    <Link to="/password" className="hover:underline">
+                                        Password
+                                    </Link>
+                                </li>
+                                <li className="mb-4">
+                                    <Link to="/bgchange" className="hover:underline">
+                                        BG Change
+                                    </Link>
+                                </li>
+                                <li className="mb-4">
                                     <Link to="/about" className="hover:underline">
                                         About
+                                    </Link>
+                                </li>
+                                <li className="mb-4">
+                                    <Link to="/contact" className="hover:underline">
+                                        Contact
                                     </Link>
                                 </li>
                             </ul>
