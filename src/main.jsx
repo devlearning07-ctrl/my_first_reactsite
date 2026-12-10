@@ -9,6 +9,7 @@ import About from './components/About/About.jsx'
 import Contact from './components/Contact.jsx'
 import Passgen from './components/Passgen.jsx'
 import Bgchange from './components/Bgchange.jsx'
+import ProfileInfo from './components/ProfileInfo.jsx'
 
 const router = createBrowserRouter([
   {
@@ -34,6 +35,10 @@ const router = createBrowserRouter([
       {
         path:"bgchange",
         element: <Bgchange/>
+      },
+      {
+        path:"profileinfo",
+        element: <ProfileInfo/>
       }
     ]
   }
