@@ -25,7 +25,7 @@ function ThemeSwitcher() {
         <ThemeProvider value={{themeMode,lightTheme, darkTheme}}>
             <div className="flex flex-wrap min-h-screen items-center">
                 <div className="w-full">
-                    <div className="w-full max-w-sm mx-auto flex justify-end mb-4">
+                    <div className="mx-auto mt-6 mb-4 flex w-full max-w-6xl justify-center px-4 lg:justify-end">
                         <ThemeBtn/>
                     </div>
 
